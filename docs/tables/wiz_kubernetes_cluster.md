@@ -72,7 +72,6 @@ where
 ### Check sensor coverage of clusters in production cloud accounts
 Check the runtime sensor status of the clusters that live in cloud accounts used for production, based on the environment each account has in its Wiz projects. This helps verify that the clusters that matter most are covered, and whether their sensors are end of life.
 
-
 ```sql+postgres
 with production_accounts as (
   select distinct
