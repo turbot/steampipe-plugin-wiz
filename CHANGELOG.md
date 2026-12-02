@@ -1,3 +1,15 @@
+## v1.5.0 [2026-12-02]
+
+_What's new?_
+
+- New tables added
+  - [wiz_kubernetes_cluster](https://hub.steampipe.io/plugins/turbot/wiz/tables/wiz_kubernetes_cluster) ([#82](https://github.com/turbot/steampipe-plugin-wiz/pull/82)) (Thanks [@vthiery](https://github.com/vthiery) for the contribution!)
+  - [wiz_sbom_resource](https://hub.steampipe.io/plugins/turbot/wiz/tables/wiz_sbom_resource) ([#83](https://github.com/turbot/steampipe-plugin-wiz/pull/83)) (Thanks [@vthiery](https://github.com/vthiery) for the contribution!)
+
+_Enhancements_
+
+- Added `cloud_account_links` column to `wiz_project` table. ([#82](https://github.com/turbot/steampipe-plugin-wiz/pull/82)) (Thanks [@vthiery](https://github.com/vthiery) for the contribution!)
+
 ## v1.4.0 [2026-11-13]
 
 _Dependencies_
