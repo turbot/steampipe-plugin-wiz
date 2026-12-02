@@ -9,15 +9,6 @@ import (
 	"github.com/turbot/steampipe-plugin-wiz/api"
 )
 
-// qualPlaceholder is what Steampipe passes for a qual whose value is only known
-// while the query runs, such as an uncorrelated subquery:
-//
-//	where type = (select 'CONTAINER_IMAGE')
-//
-// It is not a value the API can filter on, so it is not sent. Postgres applies
-// the qual to the returned rows anyway.
-const qualPlaceholder = "?"
-
 //// TABLE DEFINITION
 
 func tableWizSBOMResource(ctx context.Context) *plugin.Table {
@@ -54,16 +45,9 @@ func listWizSBOMResources(ctx context.Context, d *plugin.QueryData, _ *plugin.Hy
 		return nil, err
 	}
 
-	options := &api.ListSBOMResourcesRequestConfiguration{}
-	if id := d.EqualsQualString("id"); id == qualPlaceholder {
-		plugin.Logger(ctx).Debug("wiz_sbom_resource.listWizSBOMResources", "id_qual", "placeholder, not sent to the API")
-	} else {
-		options.ResourceId = id
-	}
-	if resourceType := d.EqualsQualString("type"); resourceType == qualPlaceholder {
-		plugin.Logger(ctx).Debug("wiz_sbom_resource.listWizSBOMResources", "type_qual", "placeholder, not sent to the API")
-	} else {
-		options.ResourceType = resourceType
+	options := &api.ListSBOMResourcesRequestConfiguration{
+		ResourceId:   d.EqualsQuals["id"].GetStringValue(),
+		ResourceType: d.EqualsQuals["type"].GetStringValue(),
 	}
 
 	pageLimit := 500
