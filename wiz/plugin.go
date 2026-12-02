@@ -32,6 +32,7 @@ func Plugin(ctx context.Context) *plugin.Plugin {
 			"wiz_issue":                       tableWizIssue(ctx),
 			"wiz_kubernetes_cluster":          tableWizKubernetesCluster(ctx),
 			"wiz_project":                     tableWizProject(ctx),
+			"wiz_sbom_resource":               tableWizSBOMResource(ctx),
 			"wiz_security_category":           tableWizSecurityCategory(ctx),
 			"wiz_security_framework":          tableWizSecurityFramework(ctx),
 			"wiz_service_account":             tableWizServiceAccount(ctx),
